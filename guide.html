@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="How to use My Hypertrophy — programs, logging, feedback, progression, stats and measurements." />
+<title>My Hypertrophy — User Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface-100: #2a2a2a;
+    --surface-200: #3a3a3a;
+    --primary-400: #fb7185;
+    --primary-500: #f43f5e;
+    --amber-400: #fbbf24;
+    --emerald-400: #34d399;
+    --blue-400: #7ba7f2;
+    --white: #ffffff;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--gray-300);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    padding-bottom: 64px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- header ---------- */
+
+  header {
+    padding: 40px 0 28px;
+    border-bottom: 1px solid var(--surface-100);
+    background: linear-gradient(180deg, rgba(244, 63, 94, 0.10), transparent);
+  }
+
+  .mark {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: rgba(244, 63, 94, 0.18);
+    border: 2px solid rgba(244, 63, 94, 0.40);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    margin: 0 0 8px;
+    text-transform: uppercase;
+  }
+
+  .lede { color: var(--gray-400); font-size: 17px; margin: 0; }
+
+  /* ---------- language picker ---------- */
+
+  .lang { margin-top: 20px; }
+
+  .lang-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+
+  .lang-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  select#lang-select {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 220px;
+    min-width: 0;
+    background-color: var(--surface);
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fb7185' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    border: 1px solid var(--surface-100);
+    border-radius: 11px;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 11px 38px 11px 14px;
+  }
+
+  select#lang-select:focus { outline: none; border-color: var(--primary-500); }
+
+  select#lang-select option { background: var(--surface); color: var(--white); }
+
+  .lang-note { font-size: 12.5px; color: var(--gray-500); margin: 8px 0 0; }
+
+  /* Rendered but invisible, so Google's DOM walker still translates it —
+     `display: none` would be skipped. See the probe in the script below. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Google's injected widget is driven programmatically from the select
+     above — park it off-screen rather than hiding it, and suppress the
+     banner frame and body offset it would otherwise force on the page. */
+  #google_translate_element {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    pointer-events: none;
+  }
+
+  iframe.skiptranslate, .goog-te-banner-frame { display: none !important; }
+  body { top: 0 !important; }
+  .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+  .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+  /* ---------- table of contents ---------- */
+
+  nav.toc { padding: 20px 0 4px; }
+
+  nav.toc h2 {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    font-weight: 600;
+    margin: 0 0 12px;
+    font-family: var(--font-body);
+    border: 0;
+    padding: 0;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chips a {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--surface-100);
+    color: var(--gray-300);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .chips a:hover { border-color: var(--primary-500); color: var(--white); }
+
+  /* ---------- sections ---------- */
+
+  section { padding-top: 40px; }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 28px;
+    color: var(--white);
+    margin: 0 0 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--surface-100);
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    margin: 28px 0 6px;
+  }
+
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-400);
+    margin: 20px 0 4px;
+  }
+
+  p { margin: 10px 0; }
+
+  a { color: var(--primary-400); }
+
+  ul, ol { margin: 10px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+
+  strong { color: var(--white); font-weight: 600; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--surface-100);
+    color: var(--gray-300);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* ---------- cards, callouts, steps ---------- */
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--surface-100);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 16px 0;
+  }
+
+  .card h3, .card h4 { margin-top: 0; }
+
+  .note {
+    border-left: 3px solid var(--primary-500);
+    background: rgba(244, 63, 94, 0.07);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+
+  .note.tip { border-left-color: var(--emerald-400); background: rgba(52, 211, 153, 0.07); }
+  .note.warn { border-left-color: var(--amber-400); background: rgba(251, 191, 36, 0.07); }
+
+  .note .label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--primary-400);
+    margin-bottom: 3px;
+  }
+
+  .note.tip .label { color: var(--emerald-400); }
+  .note.warn .label { color: var(--amber-400); }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(244, 63, 94, 0.20);
+    color: var(--primary-400);
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  ol.steps { list-style: none; padding: 0; counter-reset: step; }
+
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 42px;
+    margin: 0 0 16px;
+    min-height: 30px;
+  }
+
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0;
+    width: 28px; height: 28px;
+    border-radius: 9px;
+    background: rgba(244, 63, 94, 0.18);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    color: var(--primary-400);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- tables ---------- */
+
+  .table-scroll { overflow-x: auto; margin: 16px 0; -webkit-overflow-scrolling: touch; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    min-width: 420px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--surface-100);
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--gray-500);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  td:first-child { color: var(--white); font-weight: 500; white-space: nowrap; }
+
+  /* ---------- faq ---------- */
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--surface-100);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 10px 0;
+  }
+
+  details[open] { border-color: var(--surface-200); }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--white);
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: "+";
+    float: right;
+    color: var(--primary-400);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  details[open] summary::after { content: "\2212"; }
+
+  details p:last-child { margin-bottom: 0; }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--surface-100);
+    color: var(--gray-500);
+    font-size: 14px;
+  }
+
+  .top-link { display: inline-block; margin-top: 10px; font-size: 13px; }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 34px; }
+    h2 { font-size: 24px; }
+    body { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+
+<span id="xl-probe" class="visually-hidden" aria-hidden="true">Everything you need to know about training</span>
+
+<header id="top">
+  <div class="wrap">
+    <div class="mark">🏋️</div>
+    <h1>User Guide</h1>
+    <p class="lede">Everything My Hypertrophy does, and how to get the most out of it.</p>
+
+    <div class="lang notranslate" translate="no">
+      <label class="lang-label" for="lang-select">Language / Idioma / 语言</label>
+      <div class="lang-row">
+        <select id="lang-select" aria-label="Translate this page">
+          <option value="">English (original)</option>
+          <optgroup label="App languages">
+            <option value="pt">Português (Brasil)</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="vi">Tiếng Việt</option>
+          </optgroup>
+          <optgroup label="More languages">
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="hi">हिन्दी</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="it">Italiano</option>
+            <option value="ko">한국어</option>
+            <option value="nl">Nederlands</option>
+            <option value="pl">Polski</option>
+            <option value="ru">Русский</option>
+            <option value="sv">Svenska</option>
+            <option value="th">ไทย</option>
+            <option value="tr">Türkçe</option>
+            <option value="uk">Українська</option>
+          </optgroup>
+        </select>
+      </div>
+      <p class="lang-note" id="lang-note">Machine translation by Google. The English version is the original.</p>
+    </div>
+
+    <div id="google_translate_element" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <div class="chips">
+      <a href="#start">Quick start</a>
+      <a href="#concepts">Key ideas</a>
+      <a href="#programs">Programs</a>
+      <a href="#logging">Logging a workout</a>
+      <a href="#feedback">Feedback &amp; progression</a>
+      <a href="#history">History &amp; stats</a>
+      <a href="#measurements">Measurements</a>
+      <a href="#settings">Settings</a>
+      <a href="#pro">Free vs Pro</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================ -->
+  <section id="start">
+    <h2>Quick start</h2>
+    <p>My Hypertrophy plans training blocks and adjusts them as you go. The whole loop is four steps, and you only ever do one of them at a time.</p>
+
+    <ol class="steps">
+      <li>
+        <strong>Create a program.</strong> Go to <strong>Programs → Create Program</strong> and pick a template, or build your own from scratch. Choose your training days, then start it.
+      </li>
+      <li>
+        <strong>Train what's on Today.</strong> The <strong>Today</strong> tab shows the session scheduled for today, its exercises and target sets. Tap <em>Start workout</em>.
+      </li>
+      <li>
+        <strong>Log every working set.</strong> Enter weight, reps and RPE, then tap the check to log it. The rest timer starts on its own.
+      </li>
+      <li>
+        <strong>Rate the session.</strong> After you finish, answer the quick soreness / pump / disruption sliders. That's what drives next week's targets.
+      </li>
+    </ol>
+
+    <div class="note tip">
+      <span class="label">Tip</span>
+      Not sure where to begin? Any 4-day upper/lower or push-pull-legs template is a safe first block. You can change exercises later without losing history.
+    </div>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="concepts">
+    <h2>Key ideas</h2>
+    <p>Five terms come up throughout the app. Learn these and the rest of it explains itself.</p>
+
+    <h3>Mesocycle</h3>
+    <p>A training block of <strong>4–6 weeks</strong> aimed at one goal: muscle growth. You repeat the same weekly split for the whole block, adding a little work each week, and the block ends with a deload. In the app a mesocycle is simply "a program you're running."</p>
+
+    <h3>Deload</h3>
+    <p>The <strong>final week</strong> of every mesocycle. Sets drop to roughly half, weight to around 70%, and RPE targets are capped low. It feels too easy on purpose — it's where the fatigue you built up gets cleared so the next block can start fresh. Don't skip it and don't try to "make it count."</p>
+
+    <h3>RPE</h3>
+    <p>Rate of Perceived Exertion — how hard a set felt, on a 1–10 scale, where <strong>10 means you could not have done another rep</strong>.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>RPE</th><th>What it means</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>6</td><td>4+ reps left in the tank — warm-up territory</td></tr>
+          <tr><td>7</td><td>3 reps left</td></tr>
+          <tr><td>8</td><td>2 reps left — most productive working sets live here</td></tr>
+          <tr><td>9</td><td>1 rep left</td></tr>
+          <tr><td>10</td><td>Nothing left; you couldn't have done another rep</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Your RPE target climbs about <strong>0.5 per week</strong> through a block (capped at 9.5), which is how intensity ramps without you having to plan it. Log RPE honestly — inflated numbers make the app back off when it shouldn't, and vice versa.</p>
+
+    <h3>Volume landmarks — MEV, MAV, MRV</h3>
+    <p>Volume is counted in <strong>hard sets per muscle per week</strong>. Three landmarks bound the useful range:</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Landmark</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MEV</td><td>Minimum Effective Volume — the least you need to grow at all</td></tr>
+          <tr><td>MAV</td><td>Maximum Adaptive Volume — the productive sweet spot</td></tr>
+          <tr><td>MRV</td><td>Maximum Recoverable Volume — the most you can recover from</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>You'll see these as dashed lines on the volume charts and as colour on the Today tab: <strong>green</strong> means you're in productive range, <strong>amber</strong> means you're below MEV or pushing past MRV and something should change.</p>
+
+    <h3>Estimated 1RM</h3>
+    <p>Your estimated one-rep max for a lift, calculated from the weight and reps you log. <strong>You never have to actually max out.</strong> It exists so you can see a strength trend line across a block.</p>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="programs">
+    <h2>Programs</h2>
+
+    <h3>Starting from a template</h3>
+    <p><strong>Programs → Create Program</strong> lists the built-in splits, plus any new ones that have been published since you installed the app (the list refreshes itself when you open it — pull the <em>Refresh</em> control if you want to check immediately).</p>
+    <p>After picking a template you land on the <strong>Configure</strong> step, where you set:</p>
+    <ul>
+      <li><strong>Program name</strong> — whatever you'll recognise it by later in History.</li>
+      <li><strong>Length</strong> — how many weeks, including the deload.</li>
+      <li><strong>Start date</strong> — week 1 begins on the first matching weekday on or after this date, so starting mid-week doesn't shift your schedule.</li>
+      <li><strong>Training days</strong> — tap any session row to open a day strip and move that session to a different weekday.</li>
+    </ul>
+
+    <div class="note">
+      <span class="label">Note</span>
+      Moving a session onto a day one of its own siblings already occupies <em>swaps</em> the two sessions rather than stacking them. Overlap with a <em>different</em> program is allowed — you'll just see a warning that the day is already in use.
+    </div>
+
+    <h3>Building a custom program <span class="badge">PRO</span></h3>
+    <p><strong>Programs → Build Custom Program</strong> lets you design every training day yourself: choose the days you train, then add exercises, sets and rep ranges per session. You can also create your own exercises if something isn't in the catalogue.</p>
+
+    <h3>Running more than one program at once <span class="badge">PRO</span></h3>
+    <p>Normally, starting a new mesocycle marks the old one <em>abandoned</em> (its history is always kept). With Pro you can choose <strong>Run Alongside</strong> instead and keep several programs active — useful for, say, a main hypertrophy block plus a separate arm or conditioning block.</p>
+    <p>When several are running, the <strong>most recently started</strong> one is treated as your primary. That's the one used where there's no session to key off: measurement checkpoints, the "this meso" filter in History, and Settings.</p>
+
+    <h3>Editing and deleting</h3>
+    <p>Open a program from the <strong>Programs</strong> tab to see every week, each session, and its volume targets. Deleting a program removes the program itself — your <em>measurement history is never deleted</em> along with it.</p>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="logging">
+    <h2>Logging a workout</h2>
+
+    <h3>The set row</h3>
+    <p>Each exercise card lists its planned sets. A row holds <strong>weight × reps @ RPE</strong>, with your previous result shown underneath as a reference. Fill it in and tap the check to log it.</p>
+    <ul>
+      <li><strong>Warm-up sets</strong> are marked <code class="notranslate" translate="no">W</code> and don't count toward your volume — log them or don't, it's up to you.</li>
+      <li><strong>Band exercises</strong> swap the weight field for a band level.</li>
+      <li><strong>Isometric holds</strong> swap reps for seconds, with a built-in start/stop timer.</li>
+      <li><strong>Bodyweight exercises</strong> include your bodyweight in volume, if you've set it in Settings.</li>
+      <li>Tap <strong>Add Set</strong> to log more sets than planned. Logged a set by mistake? Reset it back to the plan, or delete it outright.</li>
+    </ul>
+
+    <div class="note tip">
+      <span class="label">Picking a weight</span>
+      Choose a weight where your target reps land around the target RPE — 2–3 reps left in the tank. Warm up with a couple of lighter sets you don't log (roughly 50%, then 75%). <strong>When in doubt, start light</strong>: the app raises your targets from whatever you actually log, so a conservative first week costs you nothing.
+    </div>
+
+    <h3>Rest timer</h3>
+    <p>Starts automatically when you log a set, using the default from Settings. It's a guide, not a rule — take longer on heavy compounds if you need to.</p>
+
+    <h3>Exercise demos</h3>
+    <p>Tap the play icon on an exercise card for a short form demo, where one is available.</p>
+
+    <h3>Session stats and the clock</h3>
+    <p>The header tracks working sets, total volume and elapsed time. The clock is <strong>clock-in / clock-out</strong>, not wall-clock: it only runs while the workout screen is actually open, so leaving the app to take a call or backgrounding it mid-session won't inflate your session length.</p>
+
+    <div class="note">
+      <span class="label">Note</span>
+      You can leave a workout and come back — everything you've logged is saved immediately. Tap <em>Done</em> when you're finished to close the session out.
+    </div>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="feedback">
+    <h2>Feedback &amp; progression</h2>
+
+    <h3>The post-workout sliders</h3>
+    <p>Finishing a session opens a short feedback screen. Two are about the session overall — <strong>fatigue</strong> (fresh → crushed) and <strong>performance</strong> (terrible → amazing) — and three are asked per muscle group you trained:</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Question</th><th>What it's asking</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Soreness</td><td>How sore that muscle was going into this session (none → extreme)</td></tr>
+          <tr><td>Pump</td><td>Muscle fullness during the sets (no pump → insane)</td></tr>
+          <tr><td>Disruption</td><td>How close to failure the work felt (too easy → too hard)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Rate honestly.</strong> These three decide whether next week adds sets to a muscle or backs off. Marking everything "extreme" gets you fewer sets; marking everything "none" gets you more than you can recover from.</p>
+
+    <h3>What the progression engine does <span class="badge">PRO</span></h3>
+    <p>After each session, the engine looks at what you logged plus your feedback over the last four sessions for each muscle, and picks one recommendation per exercise for next time:</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Recommendation</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Increase weight</td><td>You beat the target comfortably — go heavier</td></tr>
+          <tr><td>Increase reps</td><td>Same weight, more reps, before the next weight jump</td></tr>
+          <tr><td>Add set</td><td>Recovering well and below your volume ceiling — add work</td></tr>
+          <tr><td>Maintain</td><td>Repeat as prescribed; the stimulus is right where it should be</td></tr>
+          <tr><td>Reduce volume</td><td>Soreness and fatigue say you're past what you can recover from</td></tr>
+          <tr><td>Deload</td><td>Planned recovery week, or accumulated fatigue calls for one</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Volume is always capped against your MEV/MAV/MRV landmarks for that muscle, so "add set" will never run away with you. Recommendations appear on the <strong>session summary</strong> right after you finish, and are already baked into the targets you see next time.</p>
+
+    <div class="note warn">
+      <span class="label">Free vs Pro</span>
+      Without Pro you still get full templates, logging, history and stats — targets simply follow the program as written instead of adapting to your feedback week to week.
+    </div>
+
+    <h3>Readiness check-in</h3>
+    <p>The Today tab may offer a quick readiness check-in. It tunes the RPE targets for your next session — worth ten seconds on a bad-sleep day.</p>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="history">
+    <h2>History &amp; stats</h2>
+    <p>The <strong>History</strong> tab builds itself from what you log. Switch between <em>Meso</em> (the current block) and <em>All</em> (lifetime) at the top.</p>
+
+    <h3>Weekly volume</h3>
+    <p>One bar per training week of logged sets for a muscle — W1, W2, and so on, with <strong>D</strong> for the deload week. The dashed lines are your MEV / MAV / MRV landmarks. Sitting in the MAV band week after week is exactly what you want.</p>
+
+    <h3>Strength curves</h3>
+    <p>Estimated 1RM per lift over time. The first entry is just a baseline — train that lift again the following week and the trend line starts.</p>
+
+    <h3>Personal records</h3>
+    <p>Flagged automatically as you beat them. No setup, nothing to mark.</p>
+
+    <h3>Consistency and tonnage</h3>
+    <p>The consistency grid shows trained days, planned rest days and missed sessions across recent weeks. Tonnage compares total weight moved across mesocycles once you've finished more than one.</p>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="measurements">
+    <h2>Measurements</h2>
+    <p>A tape measure catches growth the scale misses. Take a baseline when you start a block, then measure again <strong>every four weeks</strong>.</p>
+
+    <p>A checkpoint records bodyweight plus any of the tape sites: neck, shoulders, chest, arm (flexed), forearm, waist, hips, thigh and calf — left and right where it applies. <strong>Skip anything you like</strong>; partial checkpoints still save, and saving again on the same day merges into the same checkpoint rather than creating a duplicate.</p>
+
+    <div class="note tip">
+      <span class="label">For consistent numbers</span>
+      Measure at the same time of day, in the same conditions. Weigh yourself first thing, after the bathroom, before eating. Keep the tape level, snug but not compressing, and measure at the end of a normal exhale. Each site in the app carries its own short how-to.
+    </div>
+
+    <p>Once you have two checkpoints, a <strong>net change</strong> column appears per site. Measurement history deliberately outlives your programs — deleting a mesocycle never deletes your measurements.</p>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="settings">
+    <h2>Settings</h2>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Setting</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Weight unit</td><td>kg or lbs. Changes display only — your history converts automatically, nothing is rewritten.</td></tr>
+          <tr><td>Tape measure unit</td><td>cm or inches, for body measurements.</td></tr>
+          <tr><td>Language</td><td>Follows your device by default; override it here.</td></tr>
+          <tr><td>Rest timer</td><td>Default rest between sets. Pick a preset or type a custom <code class="notranslate" translate="no">mm:ss</code>.</td></tr>
+          <tr><td>Bodyweight</td><td>Used to count your bodyweight toward volume on pull-ups, push-ups and the like.</td></tr>
+          <tr><td>Workout reminders</td><td>A nudge the evening before and on the day of each scheduled session. Both times are configurable. Requires notification permission and an active program.</td></tr>
+          <tr><td>Export data <span class="badge">PRO</span></td><td>Writes every mesocycle, session, set and measurement to a single JSON file you can save or share.</td></tr>
+          <tr><td>Import data <span class="badge">PRO</span></td><td>Restores from a previously exported file. Merges rather than wipes: records with the same ID are overwritten, custom exercises are kept.</td></tr>
+          <tr><td>View Tutorial</td><td>Replays the intro walkthrough and re-arms the in-app coach marks.</td></tr>
+          <tr><td>About</td><td>Version, privacy policy, terms, and how to contact support.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note warn">
+      <span class="label">Back up your data</span>
+      Everything lives on your device — there is no account and no cloud sync. If you lose or reset your phone without an export, the history is gone. Export occasionally and keep the file somewhere safe.
+    </div>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="pro">
+    <h2>Free vs Pro</h2>
+    <p>Everything you need to run a program and log it properly is free. Pro adds the coaching layer on top.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Free</th><th>Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Templates &amp; workout logging</td><td>✓</td><td>✓</td></tr>
+          <tr><td>History, stats &amp; PRs</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Body measurements</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Workout reminders</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Adaptive progression targets</td><td>—</td><td>✓</td></tr>
+          <tr><td>Custom programs &amp; exercises</td><td>—</td><td>✓</td></tr>
+          <tr><td>Several programs at once</td><td>—</td><td>✓</td></tr>
+          <tr><td>Export &amp; import</td><td>—</td><td>✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Pro is available as a subscription or a one-time lifetime purchase; current pricing and any free-trial terms are shown on the upgrade screen in the app. If Pro lapses, nothing is deleted — you keep reading everything you already have.</p>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="faq">
+    <h2>FAQ</h2>
+
+    <details>
+      <summary>I missed a workout. What now?</summary>
+      <p>Nothing breaks. Train it on the next day that suits you, or skip it and pick up the schedule as written — a missed session shows on the consistency grid and that's the extent of it. Don't try to cram two sessions into one day to "catch up."</p>
+    </details>
+
+    <details>
+      <summary>Can I change an exercise mid-program?</summary>
+      <p>Yes. Swapping an exercise doesn't erase anything you've already logged; the new lift simply starts building its own history from the next session.</p>
+    </details>
+
+    <details>
+      <summary>Do I have to log warm-up sets?</summary>
+      <p>No. Warm-ups are marked <code class="notranslate" translate="no">W</code> and are excluded from volume either way — log them only if you find the record useful.</p>
+    </details>
+
+    <details>
+      <summary>Why is the deload week so easy?</summary>
+      <p>Because that's the point. Volume drops to roughly half and weight to about 70% so the fatigue you accumulated over the block clears before the next one. Training through it undermines the block that follows.</p>
+    </details>
+
+    <details>
+      <summary>My session time looks short.</summary>
+      <p>The clock only runs while the workout screen is open. If you backgrounded the app or switched away mid-session, that time isn't counted — by design, so a workout you left open on the counter doesn't read as a three-hour session.</p>
+    </details>
+
+    <details>
+      <summary>How do I move my data to a new phone?</summary>
+      <p>On the old device: <strong>Settings → Export Data</strong>, and save the JSON file somewhere you can reach it. On the new one: install the app, then <strong>Settings → Import Data</strong> and pick that file. Both need Pro.</p>
+    </details>
+
+    <details>
+      <summary>Does the app need an internet connection?</summary>
+      <p>No. Everything is stored locally and every core feature works offline. The network is only used to check for new program templates and exercise demo videos.</p>
+    </details>
+
+    <details>
+      <summary>Where did my old program go?</summary>
+      <p>Starting a new mesocycle without <em>Run Alongside</em> marks the previous one abandoned, but nothing is deleted — find it under <strong>Programs → Past Programs</strong>, and its sessions stay in History.</p>
+    </details>
+
+    <details>
+      <summary>Can I run this alongside a coach's programming?</summary>
+      <p>Yes — build the program you've been given with the custom builder, and use the app for logging, volume tracking and measurements. Just be aware the adaptive targets will suggest changes your coach didn't write.</p>
+    </details>
+
+    <p class="top-link"><a href="#top">↑ Back to top</a></p>
+  </section>
+
+  <footer>
+    <p><strong>Still stuck?</strong> Email <a href="mailto:support@dionyang.com">support@dionyang.com</a> and tell us what you were doing when it went wrong.</p>
+    <p>My Hypertrophy — training guidance, not medical advice. If something hurts in a way that isn't ordinary training discomfort, see a professional.</p>
+    <p class="notranslate" translate="no" style="font-size:12.5px">
+      Translations on this page are produced automatically by Google Translate and may
+      contain errors. Where a translation and the English text disagree, the English text
+      is authoritative.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   In-page translation.
+
+   The app opens this guide with ?lang=<code> set to the user's current
+   app language, so a German user lands on a German page without touching
+   the picker. Google's own widget is parked off-screen and driven from
+   the styled <select> above.
+   ------------------------------------------------------------------ */
+(function () {
+  var select = document.getElementById('lang-select');
+  var note = document.getElementById('lang-note');
+  var probe = document.getElementById('xl-probe');
+  var STORE_KEY = 'guide-lang';
+
+  /* Only codes we actually offer may be acted on. */
+  var ALLOWED = Array.prototype.map.call(
+    select.querySelectorAll('option'),
+    function (o) { return o.value; }
+  ).filter(Boolean);
+
+  /* The widget keeps its state in a `googtrans` cookie and reads it while
+     initializing. If it starts up already set to the target language, the
+     combo shows that language but no translation ever runs — there's no
+     transition for it to react to, and a change event on the value it is
+     already on is a no-op. So the page always boots untranslated and the
+     language is applied afterwards, as a real change. */
+  function clearCookie() {
+    var expired = '=; expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/';
+    var host = location.hostname;
+    document.cookie = 'googtrans' + expired;
+    document.cookie = 'googtrans' + expired + '; domain=' + host;
+    var parts = host.split('.');
+    if (parts.length > 2) {
+      document.cookie = 'googtrans' + expired + '; domain=.' + parts.slice(-2).join('.');
+    }
+  }
+
+  clearCookie();
+
+  function stored() {
+    try { return localStorage.getItem(STORE_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  function remember(value) {
+    try {
+      if (value) localStorage.setItem(STORE_KEY, value);
+      else localStorage.removeItem(STORE_KEY);
+    } catch (e) { /* private mode — the choice just won't persist */ }
+  }
+
+  /* Requested language: ?lang= wins, otherwise whatever was chosen last. */
+  var param = new URLSearchParams(location.search).get('lang');
+  var requested = param && ALLOWED.indexOf(param) !== -1 ? param : stored();
+  if (ALLOWED.indexOf(requested) === -1) requested = '';
+  if (requested) select.value = requested;
+
+  /* The widget builds its <select.goog-te-combo> asynchronously. */
+  function withCombo(fn, onGiveUp) {
+    var tries = 0;
+    (function poll() {
+      var combo = document.querySelector('.goog-te-combo');
+      if (combo) return fn(combo);
+      if (tries++ < 80) setTimeout(poll, 100);
+      else if (onGiveUp) onGiveUp();
+    })();
+  }
+
+  function unavailable() {
+    if (note) {
+      note.textContent =
+        'Translation is unavailable right now. Your browser may still be able to translate this page.';
+    }
+  }
+
+  /* Whether the page has actually changed language, rather than the widget
+     merely claiming it has. The probe is a fixed English phrase; if it still
+     reads the same, nothing was translated. */
+  var ORIGINAL_PROBE = probe ? probe.textContent : '';
+
+  function translated() {
+    return probe ? probe.textContent !== ORIGINAL_PROBE : true;
+  }
+
+  function translateTo(value, attempt) {
+    attempt = attempt || 0;
+    withCombo(function (combo) {
+      /* Force a transition even if the combo is somehow already on the
+         target, otherwise the widget ignores the event. */
+      if (combo.value === value) {
+        combo.value = '';
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      combo.value = value;
+      combo.dispatchEvent(new Event('change', { bubbles: true }));
+
+      /* Translation is asynchronous and the widget is not always ready the
+         moment its combo appears, so verify and retry a few times. */
+      setTimeout(function () {
+        if (translated()) return;
+        if (attempt < 6) translateTo(value, attempt + 1);
+        else unavailable();
+      }, 900);
+    }, unavailable);
+  }
+
+  select.addEventListener('change', function () {
+    var value = select.value;
+    remember(value);
+
+    if (value) {
+      translateTo(value);
+    } else {
+      /* Restoring the original is the one case the widget only handles
+         cleanly on a fresh load — and the reload has to drop ?lang=, or
+         the language the app opened us with is simply re-applied. */
+      var url = new URL(location.href);
+      url.searchParams.delete('lang');
+      location.replace(url.toString());
+    }
+  });
+
+  window.googleTranslateElementInit = function () {
+    new google.translate.TranslateElement(
+      {
+        pageLanguage: 'en',
+        includedLanguages: ALLOWED.join(','),
+        autoDisplay: false,
+      },
+      'google_translate_element'
+    );
+    if (requested) translateTo(requested);
+  };
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+
+</body>
+</html>
