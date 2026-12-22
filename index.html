@@ -4,8 +4,48 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="My Hypertrophy — a workout log with RPE targets, auto-progression, deloads and MEV/MAV/MRV volume landmarks." />
+<meta name="description" content="My Hypertrophy — a workout log with RPE targets, auto-progression (Pro), deloads and MEV/MAV/MRV volume landmarks." />
 <title>My Hypertrophy</title>
+<link rel="canonical" href="https://dion.github.io/my-hypertrophy/" />
+<link rel="alternate" hreflang="en" href="https://dion.github.io/my-hypertrophy/en/" />
+<link rel="alternate" hreflang="pt-BR" href="https://dion.github.io/my-hypertrophy/pt-br/" />
+<link rel="alternate" hreflang="es" href="https://dion.github.io/my-hypertrophy/es/" />
+<link rel="alternate" hreflang="de" href="https://dion.github.io/my-hypertrophy/de/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://dion.github.io/my-hypertrophy/zh-hans/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://dion.github.io/my-hypertrophy/zh-hant/" />
+<link rel="alternate" hreflang="ja" href="https://dion.github.io/my-hypertrophy/ja/" />
+<link rel="alternate" hreflang="vi" href="https://dion.github.io/my-hypertrophy/vi/" />
+<link rel="alternate" hreflang="x-default" href="https://dion.github.io/my-hypertrophy/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="My Hypertrophy" />
+<meta property="og:title" content="My Hypertrophy" />
+<meta property="og:description" content="My Hypertrophy — a workout log with RPE targets, auto-progression (Pro), deloads and MEV/MAV/MRV volume landmarks." />
+<meta property="og:url" content="https://dion.github.io/my-hypertrophy/" />
+<script>
+(function redirectToLanguage(slugs) {
+  function match(tag) {
+    tag = String(tag || '').toLowerCase().replace(/_/g, '-');
+    if (/^zh\b/.test(tag)) {
+      if (/hant/.test(tag)) return 'zh-hant';
+      if (/hans/.test(tag)) return 'zh-hans';
+      return /-(tw|hk|mo)\b/.test(tag) ? 'zh-hant' : 'zh-hans';
+    }
+    const base = tag.split('-')[0];
+    if (base === 'pt') return 'pt-br';
+    return slugs.indexOf(base) >= 0 ? base : null;
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('landing-lang'); } catch {}
+  const wanted = [new URLSearchParams(location.search).get('lang'), saved]
+    .concat(navigator.languages || [navigator.language]);
+  for (let i = 0; i < wanted.length; i++) {
+    const slug = match(wanted[i]);
+    // The root page is already in English.
+    if (slug === 'en') return;
+    if (slug) { location.replace(slug + '/'); return; }
+  }
+})(["en","pt-br","es","de","zh-hans","zh-hant","ja","vi"]);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -46,6 +86,51 @@
     border-bottom: 1px solid var(--surface-100);
     background: linear-gradient(180deg, rgba(244, 63, 94, 0.10), transparent);
   }
+
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+
+  .lang { position: relative; }
+
+  .lang summary {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 14px;
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--surface-100);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover, .lang[open] summary { background: var(--surface-100); }
+  .lang summary:focus-visible { outline: 2px solid var(--primary-500); outline-offset: 2px; }
+  .lang summary::after { content: "▾"; color: var(--gray-400); }
+
+  .lang ul {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 1;
+    margin: 0; padding: 6px;
+    list-style: none;
+    min-width: 200px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--surface-100);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .lang li a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 9px;
+    color: var(--gray-300);
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .lang li a:hover, .lang li a:focus-visible { background: var(--surface-100); color: var(--white); outline: none; }
+  .lang li a[aria-current] { color: var(--primary-400); font-weight: 600; }
 
   .mark {
     width: 52px; height: 52px;
@@ -150,12 +235,27 @@
 
 <header>
   <div class="wrap">
-    <div class="mark">🏋️</div>
+    <div class="topbar">
+      <div class="mark">🏋️</div>
+      <details class="lang">
+        <summary aria-label="Language: English">English</summary>
+        <ul>
+          <li><a href="en/" lang="en" hreflang="en" data-lang="en" aria-current="page">English</a></li>
+          <li><a href="pt-br/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+          <li><a href="es/" lang="es" hreflang="es" data-lang="es">Español</a></li>
+          <li><a href="de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li>
+          <li><a href="zh-hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-hans">简体中文</a></li>
+          <li><a href="zh-hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-hant">繁體中文</a></li>
+          <li><a href="ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li>
+          <li><a href="vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a></li>
+        </ul>
+      </details>
+    </div>
     <h1>My Hypertrophy</h1>
-    <p class="lede">A workout log that plans your training: RPE targets, auto-progression, scheduled deloads and per-muscle volume against MEV/MAV/MRV landmarks. Runs offline on your device, with no account.</p>
+    <p class="lede">A workout log that plans your training: RPE targets, auto-progression (Pro), scheduled deloads and per-muscle volume against MEV/MAV/MRV landmarks. Runs offline on your device, with no account.</p>
     <div class="stores">
       <a class="store" href="https://apps.apple.com/app/id6794372316">App Store</a>
-      <a class="store secondary" href="https://play.google.com/store/apps/details?id=com.ceta.hypertrophyapp">Google Play</a>
+      <a class="store secondary" href="https://play.google.com/store/apps/details?id=com.ceta.hypertrophyapp&amp;hl=en">Google Play</a>
     </div>
   </div>
 </header>
@@ -179,6 +279,15 @@
 
   <footer>© 2026 My Hypertrophy</footer>
 </main>
+
+<script>
+  /* Remember a language picked by hand, so the root URL opens in it next time. */
+  document.querySelectorAll('.lang a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      try { localStorage.setItem('landing-lang', link.dataset.lang); } catch (e) {}
+    });
+  });
+</script>
 
 </body>
 </html>
