@@ -565,7 +565,7 @@
     <h2>Logging a workout</h2>
 
     <h3>The set row</h3>
-    <p>Each exercise card lists its planned sets. A row holds <strong>weight × reps @ RPE</strong>, with your previous result shown underneath as a reference. Fill it in and tap the check to log it.</p>
+    <p>Each exercise card lists its planned sets. A row holds <strong>weight × reps @ RPE</strong>, with your previous result shown above it as a reference. If the program sets no weight, the row opens with last time's. Fill it in and tap the check to log it.</p>
     <ul>
       <li><strong>Warm-up sets</strong> are marked <code class="notranslate" translate="no">W</code> and don't count toward your volume — log them or don't, it's up to you.</li>
       <li><strong>Band exercises</strong> swap the weight field for a band level.</li>
@@ -588,8 +588,37 @@
     </ul>
     <p>On the free plan you can replace 3 exercises per program. Pro has no limit.</p>
 
+    <h3>Adding an exercise</h3>
+    <p>Got time for one more? Tap <strong>Add Exercise</strong> above the first card or below the last one. The new exercise starts with 3 sets, or 2 in a deload week.</p>
+    <ul>
+      <li><strong>This workout only</strong> leaves your program as it is.</li>
+      <li><strong>Rest of the program</strong> (Pro) adds it to this workout in every later week too. You see this choice only when there are later weeks.</li>
+      <li>Changed your mind? Tap <strong>Remove</strong> on its card. That works until you log a set for it.</li>
+    </ul>
+
+    <h3>Changing the order</h3>
+    <p>Rack taken? Tap <strong>Reorder</strong> above the first card or below the last one, and move exercises up or down with the arrows. Your logged sets and targets stay with each exercise.</p>
+    <ul>
+      <li><strong>This workout only</strong> leaves your program as it is.</li>
+      <li><strong>Rest of the program</strong> (Pro) keeps the new order in every later week too.</li>
+    </ul>
+
+    <h3>Supersets</h3>
+    <p>To alternate two exercises, tap <strong>Superset</strong> on a card and pick the other one. The two cards move together under one label.</p>
+    <ul>
+      <li>Log a set of one exercise and the app goes straight to the other. The rest timer starts once you've done both.</li>
+      <li>If one exercise has more sets, you do the extra ones on their own, with a normal rest.</li>
+      <li>With Pro, a superset can also go into the rest of the program.</li>
+      <li>Tap <strong>Unpair</strong> to split them again.</li>
+    </ul>
+
+    <h3>Exercise notes</h3>
+    <p>Tap <strong>Add note</strong> on a card to write down your seat height, grip or a form tip. The note belongs to the exercise, so you see it every time you do it, in any program. Tap it to change it, or clear the text to remove it.</p>
+
     <h3>Rest timer</h3>
     <p>Starts automatically when you log a set, using the default from Settings. It's a guide, not a rule — take longer on heavy compounds if you need to.</p>
+    <p>When the rest is over, your phone rings and vibrates until you tap <strong>Stop</strong> or log another set. If it is locked or you are in another app, the alarm comes as a notification, as long as notifications are allowed: stop it there, or open the app. On iPhone it ends by itself after 10 minutes. Do Not Disturb and silent mode can mute it.</p>
+    <p>On Android 14 and later, allow <em>Alarms &amp; reminders</em> for the app, or the alarm can come late while the phone is locked. Settings has a link under the rest timer.</p>
 
     <h3>Exercise demos</h3>
     <p>Tap the play icon on an exercise card for a short form demo, where one is available.</p>
@@ -709,7 +738,7 @@
           <tr><td>Weight unit</td><td>kg or lbs. Changes display only — your history converts automatically, nothing is rewritten.</td></tr>
           <tr><td>Tape measure unit</td><td>cm or inches, for body measurements.</td></tr>
           <tr><td>Language</td><td>Follows your device by default; override it here.</td></tr>
-          <tr><td>Rest timer</td><td>Default rest between sets. Pick a preset or type a custom <code class="notranslate" translate="no">mm:ss</code>.</td></tr>
+          <tr><td>Rest timer</td><td>Default rest between sets. Pick a preset or type a custom <code class="notranslate" translate="no">mm:ss</code>. You can also turn off the alarm at the end of a rest.</td></tr>
           <tr><td>Bodyweight</td><td>Used to count your bodyweight toward volume on pull-ups, push-ups and the like.</td></tr>
           <tr><td>Workout reminders</td><td>A nudge the evening before and on the day of each scheduled session. Both times are configurable. Requires notification permission and an active program.</td></tr>
           <tr><td>Export data <span class="badge">PRO</span></td><td>Writes every mesocycle, session, set and measurement to a single JSON file you can save or share.</td></tr>
@@ -744,6 +773,9 @@
           <tr><td>Body measurements</td><td>✓</td><td>✓</td></tr>
           <tr><td>Workout reminders</td><td>✓</td><td>✓</td></tr>
           <tr><td>Replacing exercises during a workout</td><td>3 per program</td><td>No limit</td></tr>
+          <tr><td>Adding exercises during a workout</td><td>That workout only</td><td>Rest of the program too</td></tr>
+          <tr><td>Reordering and supersets during a workout</td><td>That workout only</td><td>Rest of the program too</td></tr>
+          <tr><td>Exercise notes</td><td>✓</td><td>✓</td></tr>
           <tr><td>Adaptive progression targets</td><td>—</td><td>✓</td></tr>
           <tr><td>Custom programs &amp; exercises</td><td>—</td><td>✓</td></tr>
           <tr><td>Editing a template's exercises</td><td>—</td><td>✓</td></tr>
